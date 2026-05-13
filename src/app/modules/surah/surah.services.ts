@@ -1,7 +1,7 @@
 import fs from "fs";
 import path from "path";
 
-const filePath = path.join(__dirname, "../../data/quran.json");
+const filePath = path.join(process.cwd(), "../../data/quran.json");
 
 // load once (performance optimized)
 const quranData = JSON.parse(fs.readFileSync(filePath, "utf-8"));
@@ -9,7 +9,7 @@ const quranData = JSON.parse(fs.readFileSync(filePath, "utf-8"));
 const getAllSurahs = async (filters: any, options: any) => {
   const { page = 1, limit = 10, sortBy, sortOrder } = options;
 
-  let data = [...quranData.quran];
+  let data = [...quranData?.quran];
 
   // filtering
   if (filters.surahNameEnglish) {

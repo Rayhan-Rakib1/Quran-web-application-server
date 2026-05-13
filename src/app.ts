@@ -9,7 +9,7 @@ import router from './app/routes';
 
 const app: Application = express();
 app.use(cors({
-    origin: 'http://localhost:3000',
+    origin: 'https://quran-client-lovat.vercel.app/',
     credentials: true
 }));
 
